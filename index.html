@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchpad Survival Study — Solana</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Launchpad Survival Study</h1>
+  <p class="sub">Of the tokens launched on Solana launchpads, how many still have real
+  liquidity and trading activity <strong>7 days later</strong> — broken down by launchpad?
+  And what happens when we ask the same question at 30 days?</p>
+  <p class="meta">Generated: <span id="generated-at">—</span> · Network: Solana · Data by CoinGecko API</p>
+</header>
+
+<main>
+  <section id="headline" class="cards"></section>
+
+  <section>
+    <h2>Survival after 7 days, by launchpad</h2>
+    <p class="note">Every token launched in three fixed 1-hour slices on 2 Dec 2026
+    (00:00, 08:00 and 16:00 UTC), enumerated exhaustively — a census of those hours,
+    not a hand-picked subset. “Alive” is our computed label: aggregate reserve
+    ≥ $1,000 <em>and</em> 24h trading volume ≥ $100, measured at token level across
+    all of a token's current pools.</p>
+    <div id="cohort-d7"></div>
+  </section>
+
+  <section>
+    <h2>Liquidity remains. Trading dies.</h2>
+    <p id="contrast" class="contrast"></p>
+    <p class="note">Survival under other threshold combinations — same 7-day sample.
+    The headline is not a threshold artefact: the volume gate, not the reserve
+    gate, is what almost every token fails.</p>
+    <div id="sensitivity"></div>
+  </section>
+
+  <section id="index-memory" class="memory">
+    <h2>After 30 days, even the index forgets</h2>
+    <div id="memory-body"></div>
+  </section>
+
+  <section>
+    <h2>Methodology</h2>
+    <p>The 7-day cohort is every token launched in three fixed 1-hour slices on the
+    day 7 days before collection, enumerated with CoinGecko's pools megafilter sorted
+    by creation time and paginated to exhaustion (38, 96 and 175 pages per slice;
+    3,699 unique tokens). Launchpad is identified by the launch pool's DEX id
+    (CoinGecko lists launchpads as DEXes), corroborated by token-info categories and
+    launchpad details. Survival is judged at token level — aggregate liquidity across
+    all of a token's current pools — so Pump.fun tokens that graduated to PumpSwap
+    are not falsely counted as dead.</p>
+    <p>At 30 days we do <strong>not</strong> report a survival rate: a full-window
+    probe showed the index itself no longer returns that day's launches (see the
+    index-memory section above), so any percentage would be computed against an
+    unknowable denominator. Full method, the dated amendments and anti-fabrication
+    rules: <a href="METHODOLOGY.md">METHODOLOGY.md</a>.</p>
+    <p class="note">Known limitations: pools removed from the index within their
+    first week would overstate 7-day survival; the three slices are spread across
+    the UTC day but may not represent all 24 hours; wash trading can keep a token
+    technically “alive” — thresholds reduce but cannot eliminate this. We claim
+    liquidity and activity, not “real users”.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Data by <strong>CoinGecko API</strong> · Alive / Dormant / Dead labels and survival
+  percentages are computed by this project — see methodology. Not financial advice.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

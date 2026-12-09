@@ -1,0 +1,256 @@
+{
+ "sample": false,
+ "generated_at": "2026-12-09T07:20:34.240149Z",
+ "network": "solana",
+ "api_base": "https://pro-api.coingecko.com/api/v3",
+ "cohorts": [
+  {
+   "id": "d7",
+   "label": "Launched ~7 days ago",
+   "age_hours": [
+    168,
+    192
+   ],
+   "slices": [
+    "2026-12-02 00:00-01:00 UTC",
+    "2026-12-02 08:00-09:00 UTC",
+    "2026-12-02 16:00-17:00 UTC"
+   ],
+   "rows": [
+    {
+     "launchpad": "Pump.fun",
+     "launched": 3126,
+     "alive": 11,
+     "dormant": 2643,
+     "dead": 472,
+     "survival_pct": 0.4,
+     "median_liquidity_all_usd": 1576.09,
+     "median_liquidity_alive_usd": 1690.69,
+     "graduation_pct": 1.4,
+     "small_sample": false
+    },
+    {
+     "launchpad": "Meteora DBC",
+     "launched": 138,
+     "alive": 0,
+     "dormant": 14,
+     "dead": 124,
+     "survival_pct": 0.0,
+     "median_liquidity_all_usd": 0.3,
+     "median_liquidity_alive_usd": 0,
+     "graduation_pct": 86.2,
+     "small_sample": false
+    },
+    {
+     "launchpad": "LetsBonk",
+     "launched": 16,
+     "alive": 0,
+     "dormant": 16,
+     "dead": 0,
+     "survival_pct": 0.0,
+     "median_liquidity_all_usd": 2047.39,
+     "median_liquidity_alive_usd": 0,
+     "graduation_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "launchpad": "Raydium LaunchLab",
+     "launched": 12,
+     "alive": 0,
+     "dormant": 12,
+     "dead": 0,
+     "survival_pct": 0.0,
+     "median_liquidity_all_usd": 2039.27,
+     "median_liquidity_alive_usd": 0,
+     "graduation_pct": 0.0,
+     "small_sample": true
+    },
+    {
+     "launchpad": "Other launchpad",
+     "launched": 4,
+     "alive": 1,
+     "dormant": 3,
+     "dead": 0,
+     "survival_pct": 25.0,
+     "median_liquidity_all_usd": 2345.19,
+     "median_liquidity_alive_usd": 2532848.8,
+     "graduation_pct": 25.0,
+     "small_sample": true
+    },
+    {
+     "launchpad": "Bags.fm",
+     "launched": 3,
+     "alive": 0,
+     "dormant": 2,
+     "dead": 1,
+     "survival_pct": 0.0,
+     "median_liquidity_all_usd": 1997.57,
+     "median_liquidity_alive_usd": 0,
+     "graduation_pct": 33.3,
+     "small_sample": true
+    },
+    {
+     "launchpad": "Moonshot / Moonit",
+     "launched": 2,
+     "alive": 0,
+     "dormant": 2,
+     "dead": 0,
+     "survival_pct": 0.0,
+     "median_liquidity_all_usd": 3318.15,
+     "median_liquidity_alive_usd": 0,
+     "graduation_pct": 0.0,
+     "small_sample": true
+    }
+   ],
+   "excluded": 407,
+   "amm_baseline_tokens": 398,
+   "snapshot_missing_tokens": 2
+  },
+  {
+   "id": "d30",
+   "label": "Launched ~30 days ago",
+   "age_hours": [
+    720,
+    744
+   ],
+   "slices": [
+    "2026-11-09 00:00-01:00 UTC",
+    "2026-11-09 08:00-09:00 UTC",
+    "2026-11-09 16:00-17:00 UTC"
+   ],
+   "rows": [
+    {
+     "launchpad": "Pump.fun",
+     "launched": 18,
+     "alive": 2,
+     "dormant": 16,
+     "dead": 0,
+     "survival_pct": 11.1,
+     "median_liquidity_all_usd": 1427.51,
+     "median_liquidity_alive_usd": 1369.75,
+     "graduation_pct": 11.1,
+     "small_sample": true
+    },
+    {
+     "launchpad": "Raydium LaunchLab",
+     "launched": 1,
+     "alive": 0,
+     "dormant": 1,
+     "dead": 0,
+     "survival_pct": 0.0,
+     "median_liquidity_all_usd": 1496.08,
+     "median_liquidity_alive_usd": 0,
+     "graduation_pct": 0.0,
+     "small_sample": true
+    }
+   ],
+   "excluded": 12,
+   "amm_baseline_tokens": 14,
+   "snapshot_missing_tokens": 0,
+   "presentation": "index_visibility_only_not_a_census"
+  }
+ ],
+ "thresholds": {
+  "alive": {
+   "reserve_usd_min": 1000,
+   "volume_h24_usd_min": 100
+  },
+  "note": "Alive/Dormant/Dead are our computed labels (see METHODOLOGY.md), not CoinGecko fields. Amendment 2026-12-09: no tx-count gate; the batch token endpoint exposes aggregate reserve and h24 volume but not aggregate h24 transactions."
+ },
+ "sensitivity": [
+  {
+   "reserve_usd_min": 100,
+   "volume_h24_usd_min": 0,
+   "survival_pct_d7": 81.9,
+   "survival_pct_d30": 89.5
+  },
+  {
+   "reserve_usd_min": 100,
+   "volume_h24_usd_min": 100,
+   "survival_pct_d7": 0.4,
+   "survival_pct_d30": 10.5
+  },
+  {
+   "reserve_usd_min": 100,
+   "volume_h24_usd_min": 1000,
+   "survival_pct_d7": 0.3,
+   "survival_pct_d30": 0.0
+  },
+  {
+   "reserve_usd_min": 1000,
+   "volume_h24_usd_min": 0,
+   "survival_pct_d7": 65.0,
+   "survival_pct_d30": 89.5
+  },
+  {
+   "reserve_usd_min": 1000,
+   "volume_h24_usd_min": 100,
+   "survival_pct_d7": 0.4,
+   "survival_pct_d30": 10.5
+  },
+  {
+   "reserve_usd_min": 1000,
+   "volume_h24_usd_min": 1000,
+   "survival_pct_d7": 0.3,
+   "survival_pct_d30": 0.0
+  },
+  {
+   "reserve_usd_min": 10000,
+   "volume_h24_usd_min": 0,
+   "survival_pct_d7": 0.8,
+   "survival_pct_d30": 0.0
+  },
+  {
+   "reserve_usd_min": 10000,
+   "volume_h24_usd_min": 100,
+   "survival_pct_d7": 0.1,
+   "survival_pct_d30": 0.0
+  },
+  {
+   "reserve_usd_min": 10000,
+   "volume_h24_usd_min": 1000,
+   "survival_pct_d7": 0.1,
+   "survival_pct_d30": 0.0
+  }
+ ],
+ "api_calls_this_run": 240,
+ "index_memory": {
+  "title": "After 30 days, even the index forgets",
+  "what_this_is": "Index visibility only: how many pools from one full day of Solana launches the CoinGecko pools megafilter still returns ~30 days later. This is NOT a survival rate and must not be read as one \u2014 the pools still visible are a survivor-skewed residue, not a census.",
+  "probe": {
+   "endpoint": "/onchain/pools/megafilter",
+   "params": "networks=solana, sort=pool_created_at_desc, pool_created_hour_min=720, pool_created_hour_max=745",
+   "window_pool_age_hours": [
+    720,
+    745
+   ],
+   "pool_created_range_utc": [
+    "2026-11-08T06:24:50Z",
+    "2026-11-09T07:12:12Z"
+   ],
+   "total_pools": 408,
+   "unique_tokens": 379,
+   "pages": 21,
+   "exhausted": true,
+   "dex_mix": {
+    "pump-fun": 205,
+    "pumpswap": 83,
+    "manifest": 24,
+    "raydium": 24,
+    "raydium-launchlab": 23,
+    "meteora-damm-v2": 19,
+    "raydium-clmm": 8,
+    "orca": 8,
+    "meteora-dbc": 5,
+    "meteora": 3,
+    "bags-fm": 3,
+    "moonshot": 2,
+    "stonkfun": 1
+   },
+   "graduated_share_note": "83 of the 408 pools still visible (20.3%) are PumpSwap pools \u2014 the destination venue for graduated Pump.fun tokens \u2014 versus a near-zero share at launch. The visible residue is skewed toward winners."
+  },
+  "contrast": "At 7 days of pool age, a single 1-hour launch slice holds ~1,750 pools (the 2026-12-02 16:00 UTC slice took 175 megafilter pages). At ~30 days, an entire 25-hour window holds only 408 pools. The index itself has forgotten the overwhelming majority of that day's launches.",
+  "collected_at": "2026-12-09",
+  "raw_source": "raw/probe_d30full/ (21 page responses, re-counted 2026-12-09)"
+ }
+}
