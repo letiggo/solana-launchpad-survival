@@ -175,21 +175,27 @@ Solana — we do not use it; if safety checks are added, use
 
 ## 7. Reproducibility
 
-`collect.py` logs every request URL (key redacted) and writes the raw
-per-token records to `raw/` (git-ignored for size, regenerable). `data.json`
-carries `generated_at`, cohort windows, slices, thresholds and API base, so
-the dashboard is a pure rendering of that file.
+`collect_driver.py` checkpoints every raw API response under `raw/run1/`
+and logs progress; no key material ever reaches a file or a log (the key is
+injected per request by the secure connector). `raw/` is git-ignored for
+size, so the raw records are retained locally by the author rather than
+shipped in the repo; they are regenerable by re-running the collector, and
+the published `data.json` aggregates plus this methodology make every
+figure reproducible. `data.json` carries `generated_at`, cohort windows,
+slices, thresholds and API base, so the dashboard is a pure rendering of
+that file.
 
 ## 8. Anti-fabrication rules
 
-- Every displayed number is computed by `collect.py` from stored API
+- Every displayed number is computed by `collect_driver.py` from stored API
   responses. No hand-typed statistics anywhere in the site.
 - Sample/placeholder data (before the first real run) is labelled **SAMPLE**
   in the data file (`"sample": true`) and in a banner in the UI.
 - Computed labels (Alive/Dormant/Dead, survival %) are presented as *our*
   definitions, with this methodology linked from the dashboard.
 - "Data by CoinGecko API" attribution appears wherever data is shown.
-- The API key lives only in `.env` (git-ignored); repo ships `.env.example`.
+- The API key is supplied through the secure connector and never written
+  to any file; repo ships `.env.example` documenting the variable name.
 
 ---
 

@@ -12,6 +12,9 @@ with data collected end-to-end from the CoinGecko API. Full method:
 > 2026-12-09T07:20Z). An earlier SAMPLE placeholder dataset is kept in
 > `data.sample.json` for reference only; the dashboard renders `data.json`.
 
+**Live demo:** https://letiggo.github.io/solana-launchpad-survival/ ·
+**Repository:** https://github.com/letiggo/solana-launchpad-survival
+
 ## Findings
 
 - **7-day survival (headline study):** a census of every token launched in
@@ -38,11 +41,13 @@ for serving the static site locally).
 
 ```bash
 # 1. Get a CoinGecko Pro API key (hackathon builders: free Analyst plan
-#    via the Long Tail access form). Put it in .env — never commit it.
-cp .env.example .env   # then edit .env and paste your key
+#    via the Long Tail access form) and register it with the secure
+#    connector — the collector reads it from there, never from a file.
+#    .env.example documents the variable name (COINGECKO_API_KEY).
+#    Never commit a key.
 
 # 2. Collect real data (writes data.json; see METHODOLOGY.md)
-python3 collect.py
+python3 collect_driver.py
 
 # 3. Serve the dashboard
 python3 -m http.server 8000
@@ -52,8 +57,9 @@ python3 -m http.server 8000
 ## How CoinGecko API is used
 
 Base URL `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`
-(key read from `.env` by `collect.py`; the static site itself holds no key
-and only renders the collected `data.json`).
+(the key is supplied to `collect_driver.py` through the secure connector —
+see Setup; the static site itself holds no key and only renders the
+collected `data.json`).
 
 - **Pools Megafilter** — `GET /onchain/pools/megafilter` (**Analyst plan**):
   enumerates the 7-day launch cohort with `networks=solana`,
@@ -87,16 +93,34 @@ aggregation correctly keeps counting as alive.
 
 ## Screenshots
 
-_To be added from the live dashboard (2–4 screenshots/GIFs required for
-submission)._
+![Headline findings — 0.4% of Pump.fun tokens alive after 7 days](docs/screenshot-hero.png)
+
+*The headline: 0.4% of Pump.fun tokens still alive after 7 days, out of a
+3,699-token exhaustive census.*
+
+![Survival by launchpad and threshold sensitivity](docs/screenshot-table.png)
+
+*Survival after 7 days by launchpad — and why the definition matters:
+81.9% look alive on liquidity alone, 0.4% once real trading is required.*
+
+![After 30 days, even the index forgets](docs/screenshot-index-memory.png)
+
+*The 30-day finding: only 408 pools from that launch day remain visible in
+the index, skewed toward graduated winners — so no 30-day survival rate is
+published.*
 
 ## Rules honoured
 
-Built during the hackathon (from 1 Dec 2026). API key only in `.env`
-(git-ignored); repo ships `.env.example` with a placeholder. No fabricated
-numbers: every figure is computed from stored CoinGecko API responses
-(collection driver `collect_driver.py`; raw responses under `raw/`), the
-methodology documents its own amendments with dates, and the one number we
+Built during the hackathon (from 1 Dec 2026). The API key is never stored
+in the repo: it is supplied to the collector through the secure connector;
+the repo ships `.env.example` documenting the variable name with a
+placeholder. No fabricated numbers: every figure is computed by the
+collection driver (`collect_driver.py`) from CoinGecko API responses. The
+raw API responses are retained by the author locally — too large to ship,
+and `raw/` is git-ignored, so they are **not** in this repo; the published
+aggregates in `data.json`, the full methodology and the collector code
+make every figure reproducible. The methodology documents its own
+amendments with dates, and the one number we
 refuse to publish — a 30-day survival rate — is refused on the record, with
 the probe data that justifies the refusal included in `data.json`
 (`index_memory`).
